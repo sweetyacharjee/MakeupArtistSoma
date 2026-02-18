@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bridal Makeup | Soma Acharjee</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+.bridal-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 80px 10%;
+}
+
+.bridal-gallery img {
+    width: 250px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.bridal-gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* ===== POPUP STYLE ===== */
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.popup-img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+
+.close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<section class="work">
+    <h2>Bridal Makeup</h2>
+
+    <div class="bridal-gallery">
+        <img src="images/bridal1.jpeg">
+        <img src="images/bridal2.jpeg">
+        <img src="images/bridal3.jpeg">
+        <img src="images/bridal4.jpeg">
+        <img src="images/bridal5.jpeg">
+        <img src="images/bridal6.jpeg">
+        <img src="images/bridal7.jpeg">
+        <img src="images/bridal8.jpeg">
+        <img src="images/bridal9.jpeg">
+        <img src="images/bridal10.jpeg">
+        <img src="images/bridal11.jpeg">
+        <img src="images/bridal12.jpeg">
+        <img src="images/bridal13.jpeg">
+        <img src="images/bridal14.jpeg">
+        <img src="images/bridal16.jpeg">
+        <img src="images/bridal17.jpeg">
+        <img src="images/bridal18.jpeg">
+        <img src="images/bridal19.jpeg">
+        <img src="images/bridal20.jpg">
+        <img src="images/bridal21.jpg">
+        <img src="images/bridal22.jpg">
+        <img src="images/bridal23.jpg">
+        <img src="images/bridal24.jpg">
+        <img src="images/bridal25.jpg">
+        <img src="images/bridal26.jpeg">
+        <img src="images/bridal27.jpeg">
+        <img src="images/bridal28.jpeg">
+        <img src="images/bridal29.jpeg">
+        <img src="images/bridal30.jpeg">
+    </div>
+</section>
+
+<!-- ===== POPUP HTML ===== -->
+
+<div id="popup" class="popup">
+    <span class="close">&times;</span>
+    <img class="popup-img" id="popup-img">
+</div>
+
+<script>
+const images = document.querySelectorAll(".bridal-gallery img");
+const popup = document.getElementById("popup");
+const popupImg = document.getElementById("popup-img");
+const closeBtn = document.querySelector(".close");
+
+images.forEach(img => {
+    img.addEventListener("click", () => {
+        popup.style.display = "flex";
+        popupImg.src = img.src;
+    });
+});
+
+closeBtn.addEventListener("click", () => {
+    popup.style.display = "none";
+});
+
+popup.addEventListener("click", (e) => {
+    if (e.target === popup) {
+        popup.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>

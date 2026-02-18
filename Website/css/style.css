@@ -1,0 +1,210 @@
+
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f6f2;
+    color: #222;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+section {
+    padding: 100px 10%;
+}
+
+/* ===== HERO ===== */
+/* ===== HERO WITH SLIDER ===== */
+
+/* ===== HERO SECTION ===== */
+
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+/* Slider Wrapper */
+.slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300%;   /* 3 slides = 300% */
+    height: 100%;
+    display: flex;
+    animation: slide 10s infinite ease-in-out;
+}
+
+/* Each Slide */
+.slide {
+    width: 100vw;   /* Each slide full screen width */
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+/* Your Images */
+.slide:nth-child(1) {
+    background-image: url("../images/Slide1.jpeg");
+}
+.slide:nth-child(2) {
+    background-image: url("../images/Slide2.jpeg");
+}
+.slide:nth-child(3) {
+    background-image: url("../images/Slide3.jpeg");
+}
+
+
+/* Dark Overlay */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1;
+}
+
+/* Text above everything */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Animation */
+@keyframes slide {
+
+    /* 1st Image Stay */
+    0% { transform: translateX(0); }
+    27% { transform: translateX(0); }
+
+    /* Slide to 2nd */
+    33% { transform: translateX(-100vw); }
+
+    /* 2nd Image Stay */
+    60% { transform: translateX(-100vw); }
+
+    /* Slide to 3rd */
+    66% { transform: translateX(-200vw); }
+
+    /* 3rd Image Stay */
+    93% { transform: translateX(-200vw); }
+
+    /* Reset */
+    100% { transform: translateX(0); }
+}
+
+
+
+
+
+/* ===== ABOUT ===== */
+.about {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+}
+
+.about img {
+    width: 400px;
+    border-radius: 10px;
+}
+
+.about-text {
+    max-width: 600px;
+}
+
+.about h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+/* ===== WORK SECTION ===== */
+.work {
+    text-align: center;
+}
+
+.work h2 {
+    font-size: 40px;
+    margin-bottom: 60px;
+}
+.work-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.work-item {
+    text-decoration: none;
+    color: black;
+    text-align: center;
+}
+
+.work-item img {
+    width: 220px;        /* smaller size */
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.work-item h3 {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+/* ===== CONTACT ===== */
+.contact {
+    text-align: center;
+    background-color: #ede8e2;
+}
+
+.contact h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.contact a {
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width: 900px) {
+
+    .about {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about img {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    
+}
+
